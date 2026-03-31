@@ -1,7 +1,7 @@
 {
   "required": true,
-  "package": "replacememodid.mixin",
-  "refmap": "mixins.replacememodid.refmap.json",
+  "package": "lmwawcapi.mixin",
+  "refmap": "mixins.lmwawcapi.refmap.json",
   "compatibilityLevel": "JAVA_8",
   "target": "@env(DEFAULT)",
   "minVersion": "0.8",
