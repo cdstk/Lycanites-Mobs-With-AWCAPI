@@ -10,44 +10,64 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 @Config(modid = LycanitesMobsWithAWCAPI.MODID)
 public class ForgeConfigHandler {
+
+	@Config.Comment("Debug Options")
+	@Config.Name("Debug Options")
+	public static final DebugConfig debug = new DebugConfig();
 	
 	@Config.Comment("Server-Side Options")
 	@Config.Name("Server Options")
 	public static final ServerConfig server = new ServerConfig();
 
-	@Config.Comment("Client-Side Options")
-	@Config.Name("Client Options")
-	public static final ClientConfig client = new ClientConfig();
+	@Config.Comment("Mixin Toggles")
+	@Config.Name("Mixin Toggles")
+	public static final MixinToggleConfig mixinToggle = new MixinToggleConfig();
 
-	@MixinConfig(name = LycanitesMobsWithAWCAPI.MODID) //Needed on config classes that contain MixinToggles for those mixins to be added
-	public static class ServerConfig {
+	public static class DebugConfig {
 
-		@Config.Comment("Example server side config option")
-		@Config.Name("Example Server Option")
-		public boolean exampleServerOption = true;
-
-		@Config.Comment("Example Early Mixin Toggle Config")
-		@Config.Name("Enable Vanilla Player Mixin (Vanilla)")
-		@MixinConfig.MixinToggle(earlyMixin = "mixins.lmwawcapi.vanilla.json", defaultValue = false)
-		public boolean enableVanillaMixin = false;
-
-		@Config.Comment("Example Late Mixin Toggle Config")
-		@Config.Name("Enable JEI Init Mixin (JEI)")
-		@MixinConfig.MixinToggle(lateMixin = "mixins.lmwawcapi.jei.json", defaultValue = false)
-		@MixinConfig.CompatHandling(
-				modid = "jei",
-				desired = true,
-				reason = "Mod needed for this Mixin to properly work",
-				warnIngame = false //use this if the mixin is for an optional mod dependency that can be skipped with no issue if the mod is not present
-		)
-		public boolean enableJeiMixin = false;
+		@Config.Comment("Whether the path finder debug preview should be enabled.")
+		@Config.Name("Path Finder Debug Preview")
+		public boolean pathFinderDebugPreview = false;
 	}
 
-	public static class ClientConfig {
+	public static class ServerConfig {
 
-		@Config.Comment("Example client side config option")
-		@Config.Name("Example Client Option")
-		public boolean exampleClientOption = true;
+		@Config.Comment("Lycanites Mobs with natural climbing will become Advanced Wall Climbers")
+		@Config.Name("Automatically Assign Base Climbers")
+		public boolean automaticTrueClimbers = true;
+
+		@Config.Comment("Lycanites Mobs with natural climbing will become Advanced Wall Climbers")
+		@Config.Name("Keep Base Climbing")
+		public boolean baseClimbing = true;
+
+		@Config.Comment("Lycanites Mobs with natural climbing will become Advanced Wall Climbers")
+		@Config.Name("Mounting Advanced Wall Climbing")
+		public boolean mountAWC = true;
+
+		@Config.Comment("Gives +8.0 additional follow range to match Nyf's Spiders")
+		@Config.Name("Give Additional Follow Range")
+		@Config.RequiresWorldRestart
+		public boolean additionalFollow = false;
+
+		@Config.Comment("")
+		@Config.Name("Use Advanced Wall Climbing Pathfinding")
+		@Config.RequiresWorldRestart
+		public boolean awcPathfinding = false;
+
+		@Config.Comment("Specify other Lycanites Creature Names that will become Advanced Wall Climbers. Vanilla Climbing abilities will NOT be given.")
+		@Config.Name("Additional Advanced Climbers")
+		public String[] climberCreatureNames = {
+
+		};
+	}
+
+	@MixinConfig(name = LycanitesMobsWithAWCAPI.MODID) //Needed on config classes that contain MixinToggles for those mixins to be added
+	public static class MixinToggleConfig {
+
+		@Config.Comment("Fixes AWCAPI pathfinding freezing the game when the entity is in water due to an infinite loop")
+		@Config.Name("Fix Pathfinding Game Freeze (AWCAPI)")
+		@MixinConfig.MixinToggle(lateMixin = "mixins.lmwawcapi.awcapi.json", defaultValue = true)
+		public boolean enableJeiMixin = true;
 	}
 
 	@Mod.EventBusSubscriber(modid = LycanitesMobsWithAWCAPI.MODID)
@@ -57,6 +77,8 @@ public class ForgeConfigHandler {
 		public static void onConfigChanged(ConfigChangedEvent.OnConfigChangedEvent event) {
 			if(event.getModID().equals(LycanitesMobsWithAWCAPI.MODID)) {
 				ConfigManager.sync(LycanitesMobsWithAWCAPI.MODID, Config.Type.INSTANCE);
+
+				ForgeConfigProvider.init();
 			}
 		}
 	}

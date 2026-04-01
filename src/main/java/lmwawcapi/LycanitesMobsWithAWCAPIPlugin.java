@@ -1,5 +1,6 @@
 package lmwawcapi;
 
+import fermiumbooter.FermiumRegistryAPI;
 import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
 import org.spongepowered.asm.launch.MixinBootstrap;
 
@@ -11,7 +12,7 @@ public class LycanitesMobsWithAWCAPIPlugin implements IFMLLoadingPlugin {
 	public LycanitesMobsWithAWCAPIPlugin() {
 		MixinBootstrap.init();
 
-
+		FermiumRegistryAPI.enqueueMixin(true, "mixins.lmwawcapi.lycanitesmobs.json");
 	}
 
 	@Override

@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "lmwawcapi.mixin",
+  "refmap": "mixins.lmwawcapi.refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "target": "@env(DEFAULT)",
+  "minVersion": "0.8",
+  "mixins": [
+    "lycanitesmobs.BaseCreatureEntity_AWCAPIMixin"
+  ],
+  "injectors": {
+    "maxShiftBy": 10
+  },
+  "client": [
+    "lycanitesmobs.client.RenderCreature_AWCAPIMixin"
+  ]
+}

@@ -1,5 +1,6 @@
 package lmwawcapi;
 
+import lmwawcapi.handlers.ForgeConfigProvider;
 import lmwawcapi.proxy.CommonProxy;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.Mod.Instance;
@@ -13,7 +14,10 @@ import org.apache.logging.log4j.Logger;
         modid = LycanitesMobsWithAWCAPI.MODID,
         version = LycanitesMobsWithAWCAPI.VERSION,
         name = LycanitesMobsWithAWCAPI.NAME,
-        dependencies = "required-after:fermiumbooter"
+        dependencies =
+                "required-after:fermiumbooter;" +
+                "required-after:lycanitesmobs;" +
+                "required-after:awcapi;"
 )
 public class LycanitesMobsWithAWCAPI {
     public static final String MODID = "lmwawcapi";
@@ -35,6 +39,7 @@ public class LycanitesMobsWithAWCAPI {
 
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
+        ForgeConfigProvider.init();
         completedLoading = true;
     }
 }

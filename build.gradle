@@ -59,6 +59,7 @@ dependencies {
     implementation fg.deobf("curse.maven:fermiumbooter-${fermiumbooter_version}")
     implementation fg.deobf("curse.maven:lycanitesmobs-${lycanitesmobs_version}")
     implementation fg.deobf("curse.maven:advanced-wall-climber-api-${awcapi_version}")
+    implementation fg.deobf("curse.maven:nyfs-spiders-686058:7797008")
 }
 
 mixin {
